@@ -1,24 +1,12 @@
 from Assignment_1.DSP_Assignment_1 import addSignals, advance, delay, folding, multiplySignalByConst, subtractSignals
 from Assignment_2.DSP_Assignment_2 import checkAliasing, analogSignal, discreteSignal
 from Assignment_3.DSP_Assignment_3 import quantize_signal
+from Assignment_4.DSP_Assignment_4 import moving_average, first_derivative, second_derivative, convolution
 import os
 import sys
 import streamlit as st
 import plotly.graph_objects as go
 import pandas as pd
-
-try:
-    from Assignment_4.DSP_Assignment_4 import moving_average, first_derivative, second_derivative, convolution
-except ImportError:
-    _base = os.path.dirname(os.path.abspath(__file__))
-    for _candidate in (
-        os.path.join(_base, "Assignment_4"),
-        os.path.join(_base, "DSP-Assignments-main", "Assignment_4"),
-    ):
-        if os.path.isdir(_candidate) and _candidate not in sys.path:
-            sys.path.append(_candidate)
-    from DSP_Assignment_4 import moving_average, first_derivative, second_derivative, convolution
-
 
 def parse_streamlit_file(uploaded_file):
     indices = []
