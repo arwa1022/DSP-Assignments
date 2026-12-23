@@ -58,22 +58,24 @@ def polar_to_cartesian(amplitudes, phases):
     real_parts = []
     imag_parts = []
     for i in range(len(amplitudes)):
-        real_val = amplitudes[i] * math.cos(phases[i]) # a = A * cos(phi)
-        imag_val = amplitudes[i] * math.sin(phases[i]) # b = A * sin(phi)
+        real_val = amplitudes[i] * math.cos(phases[i]) # a = A * cos(phi) real part
+        imag_val = amplitudes[i] * math.sin(phases[i]) # b = A * sin(phi) imag part
         real_parts.append(real_val)
         imag_parts.append(imag_val)
     return real_parts, imag_parts
 
 
 # calculates the magnitude (amplitude) of a complex number using sqrt(real^2 + imag^2) for DFT
+# cartesian to polar (real, imag) -> amplitude
 def calculate_amplitude(real_part, imag_part):
     amplitude = math.sqrt(math.pow(real_part, 2) + math.pow(imag_part, 2))
     return amplitude
 
 
 # calculates the phase angle in radians of a complex number using atan2(imag, real) for DFT
+# cartesian to polar (real, imag) -> phase
 def calculate_phase(real_part, imag_part):
-    phase = math.atan2(imag_part, real_part)
+    phase = math.atan2(imag_part, real_part) # tan
     return phase
 
 
@@ -105,8 +107,9 @@ def fourier_transform(choice_type, samples=None, amplitudes=None, phases=None):
 
         # inner loop summing contributions of all N input elements
         for n in range(N):
-            angle = (2 * math.pi * k * n) / N
-            cos_val = math.cos(angle)
+            # 
+            angle = (2 * math.pi * k * n) / N # theta
+            cos_val = math.cos(angle) 
             sin_val = sign * math.sin(angle)
 
             # complex multiplication: (a + jb) * (c + jd) = (ac - bd) + j(ad + bc)
